@@ -9,7 +9,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
 
   if (state?.success) {
     return (
-      <div className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
+      <div className="space-y-4 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
         <p className="text-sm text-foreground">Your password has been reset. You can now sign in with it.</p>
         <a href="/login" className="block text-center text-sm text-primary underline">
           Go to sign in
@@ -19,7 +19,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   }
 
   return (
-    <form action={action} className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
+    <form action={action} className="space-y-4 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
       <input type="hidden" name="token" value={token} />
       <div className="space-y-1">
         <Label htmlFor="password">New password</Label>

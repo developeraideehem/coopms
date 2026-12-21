@@ -1,9 +1,21 @@
 import Link from "next/link";
+import {
+  Users,
+  PiggyBank,
+  HandCoins,
+  TrendingUp,
+  ShoppingBag,
+  Receipt,
+  Landmark,
+  Activity,
+  type LucideIcon,
+} from "lucide-react";
 import { requirePage } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { num, sum, round2, naira } from "@/lib/money";
 import { monthStart, periodName } from "@/lib/dates";
 import { getLoanAgeAnalysis, type LoanAgeBucket } from "@/lib/services/loans";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DashboardCharts } from "@/components/dashboard-charts";
@@ -135,35 +147,68 @@ export default async function DashboardPage() {
   const ctx = await requirePage("dashboard.view");
   const [k, charts, ageAnalysis] = await Promise.all([kpis(), chartData(), getLoanAgeAnalysis(ctx)]);
 
-  const stats: { label: string; value: string; note?: string }[] = [
-    { label: "Total Members", value: k.memberCount.toLocaleString() },
-    { label: "Total Contributions", value: naira(k.totalContributions) },
-    { label: "Total Loans Disbursed", value: naira(k.totalLoansDisbursed) },
-    { label: "Outstanding Loans", value: naira(k.outstandingLoans) },
+  const stats: { label: string; value: string; note?: string; icon: LucideIcon; tone: string }[] = [
+    { label: "Total Members", value: k.memberCount.toLocaleString(), icon: Users, tone: "text-blue-600 bg-blue-50" },
+    {
+      label: "Total Contributions",
+      value: naira(k.totalContributions),
+      icon: PiggyBank,
+      tone: "text-emerald-700 bg-emerald-50",
+    },
+    {
+      label: "Total Loans Disbursed",
+      value: naira(k.totalLoansDisbursed),
+      icon: HandCoins,
+      tone: "text-violet-700 bg-violet-50",
+    },
+    { label: "Outstanding Loans", value: naira(k.outstandingLoans), icon: Receipt, tone: "text-amber-700 bg-amber-50" },
     {
       label: "Outstanding Sales",
       value: naira(k.outstandingSales),
       note: `Principal ${naira(k.outstandingSalesPrincipal)} + interest ${naira(k.outstandingSalesInterest)}`,
+      icon: ShoppingBag,
+      tone: "text-amber-700 bg-amber-50",
     },
-    { label: "Total Sales", value: naira(k.totalSalesValue), note: "Principal (cost) only, all sales ever disbursed" },
-    { label: "Loan Interest Income", value: naira(k.loanInterestEarned) },
-    { label: "Bank Balance", value: naira(k.cashAvailable) },
-    { label: "Active Loans / Sales", value: `${k.activeLoanCount} / ${k.activeSaleCount}` },
+    {
+      label: "Total Sales",
+      value: naira(k.totalSalesValue),
+      note: "Principal (cost) only, all sales ever disbursed",
+      icon: ShoppingBag,
+      tone: "text-blue-600 bg-blue-50",
+    },
+    {
+      label: "Loan Interest Income",
+      value: naira(k.loanInterestEarned),
+      icon: TrendingUp,
+      tone: "text-emerald-700 bg-emerald-50",
+    },
+    { label: "Bank Balance", value: naira(k.cashAvailable), icon: Landmark, tone: "text-emerald-700 bg-emerald-50" },
+    {
+      label: "Active Loans / Sales",
+      value: `${k.activeLoanCount} / ${k.activeSaleCount}`,
+      icon: Activity,
+      tone: "text-violet-700 bg-violet-50",
+    },
   ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold">Executive Dashboard</h1>
+        <h1 className="text-xl font-semibold tracking-tight">Executive Dashboard</h1>
         <p className="text-sm text-muted-foreground">Cooperative summary as of {k.period}.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {stats.map((s) => (
-          <Card key={s.label}>
+          <Card key={s.label} className="transition-shadow hover:shadow-lift">
             <CardContent className="p-4">
-              <p className="text-xs text-muted-foreground">{s.label}</p>
-              <p className="mt-1 text-lg font-semibold">{s.value}</p>
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-medium text-muted-foreground">{s.label}</p>
+                <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-lg", s.tone)}>
+                  <s.icon className="h-3.5 w-3.5" />
+                </span>
+              </div>
+              <p className="mt-2 text-xl font-semibold tracking-tight">{s.value}</p>
               {s.note && <p className="mt-1 text-xs text-muted-foreground">{s.note}</p>}
             </CardContent>
           </Card>

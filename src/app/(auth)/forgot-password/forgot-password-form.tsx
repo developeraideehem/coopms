@@ -9,7 +9,7 @@ export function ForgotPasswordForm() {
 
   if (state?.message) {
     return (
-      <div className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
+      <div className="space-y-4 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
         <p className="text-sm text-foreground">{state.message}</p>
         {state.devLink && (
           <div className="rounded-md bg-muted p-3 text-xs">
@@ -26,7 +26,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form action={action} className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
+    <form action={action} className="space-y-4 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
       <div className="space-y-1">
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" autoComplete="username" required placeholder="you@example.com" />

@@ -7,7 +7,7 @@ import { Input, Label } from "@/components/ui/input";
 export function SignupForm() {
   const [state, action, pending] = useActionState(signupAction, undefined);
   return (
-    <form action={action} className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
+    <form action={action} className="space-y-4">
       <div className="space-y-1">
         <Label htmlFor="membershipNumber">Membership number</Label>
         <Input id="membershipNumber" name="membershipNumber" required placeholder="MEM-000001" />

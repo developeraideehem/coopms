@@ -7,7 +7,7 @@ import { Input, Label } from "@/components/ui/input";
 export function LoginForm() {
   const [state, action, pending] = useActionState(loginAction, undefined);
   return (
-    <form action={action} className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
+    <form action={action} className="space-y-4">
       <div className="space-y-1">
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" autoComplete="username" required placeholder="you@example.com" />

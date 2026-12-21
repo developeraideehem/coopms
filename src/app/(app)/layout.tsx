@@ -14,12 +14,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     <div className="min-h-screen">
       <Sidebar items={items} orgName={settings.orgName} />
       <div className="lg:pl-60">
-        <header className="no-print flex items-center justify-end gap-3 border-b bg-card px-4 py-2 text-sm">
+        <header className="no-print sticky top-0 z-20 flex items-center justify-end gap-3 border-b bg-card/80 px-4 py-2.5 text-sm shadow-soft backdrop-blur-md">
           <span className="font-medium">{ctx.name}</span>
-          <span className="rounded bg-secondary px-2 py-0.5 text-[11px] font-medium">{ctx.role}</span>
+          <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-accent-foreground">
+            {ctx.role}
+          </span>
           <form action={logoutAction}>
             <button
-              className="flex items-center gap-1 rounded px-2 py-1 text-muted-foreground hover:bg-accent"
+              className="flex items-center gap-1 rounded-lg px-2 py-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               type="submit"
             >
               <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Sign out</span>
