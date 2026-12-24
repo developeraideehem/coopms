@@ -40,7 +40,7 @@ export async function getSession(): Promise<Ctx | null> {
   const token = jar.get(COOKIE)?.value;
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secret());
+    const { payload } = await jwtVerify(token, secret(), { algorithms: ["HS256"] });
     return {
       userId: String(payload.userId),
       role: payload.role as Role,
