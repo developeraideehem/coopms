@@ -15,6 +15,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Prisma's query compiler loads a .wasm file at runtime that Next's file tracing misses.
+  outputFileTracingIncludes: {
+    "/**": ["./node_modules/.prisma/client/*.wasm", "./node_modules/.prisma/client/*.js", "./node_modules/@prisma/client/runtime/*.wasm*"],
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
