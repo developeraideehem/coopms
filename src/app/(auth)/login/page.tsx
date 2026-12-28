@@ -1,50 +1,73 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Landmark } from "lucide-react";
+import { Landmark, PiggyBank, ShieldCheck, Wallet } from "lucide-react";
 import { getSession } from "@/lib/auth/session";
 import { landingPath } from "@/lib/auth/permissions";
 import { LoginForm } from "./login-form";
+
+export const metadata = { title: "Sign in" };
+
+const highlights = [
+  { icon: PiggyBank, text: "Member savings and contributions in one place" },
+  { icon: Wallet, text: "Loans, purchases and payroll deductions, tracked end to end" },
+  { icon: ShieldCheck, text: "Maker-checker approvals with a full audit trail" },
+];
 
 export default async function LoginPage() {
   const ctx = await getSession();
   if (ctx) redirect(landingPath(ctx.role));
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-4">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl"
-      />
-      <div className="relative w-full max-w-sm">
-        <div className="mb-6 text-center text-white">
-          <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/20 ring-1 ring-emerald-400/30">
-            <Landmark className="h-6 w-6 text-emerald-300" />
+    <main className="grid min-h-screen lg:grid-cols-2">
+      {/* Brand panel — desktop only */}
+      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl"
+        />
+        <div className="relative flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 ring-1 ring-emerald-400/30">
+            <Landmark className="h-5 w-5 text-emerald-300" aria-hidden />
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight">Cooperative Management System</h1>
-          <p className="mt-1 text-sm text-slate-400">Contributions, loans, purchases & payroll deductions</p>
+          <span className="text-lg font-semibold tracking-tight">Cooperative Management System</span>
         </div>
-        <div className="rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
-          <LoginForm />
-        </div>
-        <p className="mt-4 text-center text-sm text-slate-400">
-          <Link href="/forgot-password" className="text-white underline underline-offset-2 hover:text-emerald-300">
-            Forgot your password?
-          </Link>
-        </p>
-        <p className="mt-2 text-center text-sm text-slate-400">
-          A member who hasn&apos;t set a password yet?{" "}
-          <Link href="/signup" className="text-white underline underline-offset-2 hover:text-emerald-300">
-            Activate your account
-          </Link>
-        </p>
-        <div className="mt-6 rounded-xl border border-slate-700/60 bg-white/[0.03] p-3 text-xs text-slate-400">
-          <p className="mb-1 font-medium text-slate-300">Demo accounts (password: Password123!)</p>
-          <ul className="grid grid-cols-1 gap-0.5">
-            <li>admin@coop.test — Admin</li>
-            <li>treasurer@coop.test — Treasurer</li>
-            <li>member1@coop.test — Member self-service</li>
+        <div className="relative max-w-md">
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight">
+            Run your cooperative with clarity and control.
+          </h2>
+          <ul className="mt-8 space-y-4">
+            {highlights.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-start gap-3 text-sm text-slate-300">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" aria-hidden />
+                {text}
+              </li>
+            ))}
           </ul>
         </div>
-      </div>
+        <p className="relative text-xs text-slate-500">&copy; {new Date().getFullYear()} Cooperative Management System</p>
+      </aside>
+
+      {/* Form panel */}
+      <section className="flex items-center justify-center bg-background px-6 py-12">
+        <div className="w-full max-w-sm">
+          <div className="mb-8 flex items-center gap-2 lg:hidden">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
+              <Landmark className="h-5 w-5 text-primary" aria-hidden />
+            </span>
+            <span className="font-semibold tracking-tight">Cooperative Management System</span>
+          </div>
+          <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
+          <p className="mt-1.5 text-sm text-muted-foreground">Enter your credentials to access your account.</p>
+          <div className="mt-8">
+            <LoginForm />
+          </div>
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Member without a password yet?{" "}
+            <Link href="/signup" className="font-medium text-primary hover:underline">
+              Activate your account
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

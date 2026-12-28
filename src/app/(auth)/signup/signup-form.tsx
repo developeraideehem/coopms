@@ -14,7 +14,7 @@ export function SignupForm() {
       </div>
       <div className="space-y-1">
         <Label htmlFor="email">Email on file with your Treasurer</Label>
-        <Input id="email" name="email" type="email" autoComplete="username" required placeholder="you@example.com" />
+        <Input id="email" name="email" type="email" autoComplete="username" required />
       </div>
       <div className="space-y-1">
         <Label htmlFor="password">Choose a password</Label>

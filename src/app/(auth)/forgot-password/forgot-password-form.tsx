@@ -29,7 +29,7 @@ export function ForgotPasswordForm() {
     <form action={action} className="space-y-4 rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-black/5">
       <div className="space-y-1">
         <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" autoComplete="username" required placeholder="you@example.com" />
+        <Input id="email" name="email" type="email" autoComplete="username" required />
       </div>
       {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
       <Button type="submit" className="w-full" disabled={pending}>
