@@ -531,3 +531,13 @@ model DividendAllocation {
   @@index([declarationId])
   @@index([memberId])
 }
+
+// Shared, persistent attempt counters for login / activation / password-reset throttling.
+// Lives in the database (not process memory) so limits hold across serverless instances.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}

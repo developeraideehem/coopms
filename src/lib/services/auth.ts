@@ -11,7 +11,7 @@ const ACTIVATION_WINDOW_MS = 15 * 60 * 1000;
 export async function authenticate(email: string, password: string) {
   const normalized = email.trim().toLowerCase();
   const rateLimitKey = `login:${normalized}`;
-  const limit = checkRateLimit(rateLimitKey, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS);
+  const limit = await checkRateLimit(rateLimitKey, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS);
   if (!limit.allowed) {
     throw new Error(`Too many attempts. Try again in ${Math.ceil((limit.retryAfterSeconds ?? 60) / 60)} minute(s).`);
   }
@@ -20,7 +20,7 @@ export async function authenticate(email: string, password: string) {
   if (!user || user.status !== "ACTIVE") throw new Error("Invalid email or password.");
   const ok = await bcrypt.compare(password, user.passwordHash);
   if (!ok) throw new Error("Invalid email or password.");
-  resetRateLimit(rateLimitKey);
+  await resetRateLimit(rateLimitKey);
   return user;
 }
 
@@ -51,7 +51,7 @@ export async function activateMemberAccount(input: { membershipNumber: string; e
   if (input.password.length < 8) throw new Error("Password must be at least 8 characters.");
 
   const rateLimitKey = `activate:${membershipNumber.toLowerCase()}`;
-  const limit = checkRateLimit(rateLimitKey, ACTIVATION_MAX_ATTEMPTS, ACTIVATION_WINDOW_MS);
+  const limit = await checkRateLimit(rateLimitKey, ACTIVATION_MAX_ATTEMPTS, ACTIVATION_WINDOW_MS);
   if (!limit.allowed) {
     throw new Error(`Too many attempts. Try again in ${Math.ceil((limit.retryAfterSeconds ?? 60) / 60)} minute(s), or contact your Treasurer.`);
   }
@@ -65,6 +65,6 @@ export async function activateMemberAccount(input: { membershipNumber: string; e
   const existingEmail = await db.user.findUnique({ where: { email } });
   if (existingEmail) throw new Error("An account with this email already exists. Try signing in instead.");
 
-  resetRateLimit(rateLimitKey);
+  await resetRateLimit(rateLimitKey);
   return createUser({ email, password: input.password, name: member.fullName, role: "MEMBER", memberId: member.id });
 }

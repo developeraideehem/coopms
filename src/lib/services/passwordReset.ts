@@ -28,7 +28,7 @@ function deliverResetLink(email: string, link: string) {
 export async function requestPasswordReset(email: string, baseUrl: string): Promise<{ devLink?: string }> {
   const normalized = email.trim().toLowerCase();
   const rateLimitKey = `reset-request:${normalized}`;
-  const limit = checkRateLimit(rateLimitKey, REQUEST_MAX_ATTEMPTS, REQUEST_WINDOW_MS);
+  const limit = await checkRateLimit(rateLimitKey, REQUEST_MAX_ATTEMPTS, REQUEST_WINDOW_MS);
   if (!limit.allowed) {
     throw new Error(`Too many requests. Try again in ${Math.ceil((limit.retryAfterSeconds ?? 60) / 60)} minute(s).`);
   }
@@ -58,5 +58,5 @@ export async function resetPassword(token: string, newPassword: string) {
     db.user.update({ where: { id: record.userId }, data: { passwordHash } }),
     db.passwordResetToken.update({ where: { id: record.id }, data: { usedAt: new Date() } }),
   ]);
-  resetRateLimit(`login:${user.email}`);
+  await resetRateLimit(`login:${user.email}`);
 }
