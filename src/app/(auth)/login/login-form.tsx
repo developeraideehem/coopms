@@ -11,7 +11,7 @@ export function LoginForm() {
   const [state, action, pending] = useActionState(loginAction, undefined);
   const error = state?.error;
   return (
-    <form action={action} className="space-y-5" noValidate={false}>
+    <form action={action} className="space-y-4 rounded-lg bg-white p-6 shadow-xl">
       {error && (
         <div
           role="alert"
@@ -21,7 +21,7 @@ export function LoginForm() {
           <span>{error}</span>
         </div>
       )}
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <Label htmlFor="email">Email address</Label>
         <Input
           id="email"
@@ -35,10 +35,10 @@ export function LoginForm() {
           autoFocus
           required
           aria-invalid={error ? true : undefined}
-          className="h-10"
+         
         />
       </div>
-      <div className="space-y-1.5">
+      <div className="space-y-1">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">Password</Label>
           <Link href="/forgot-password" className="text-xs font-medium text-primary hover:underline">
@@ -53,7 +53,7 @@ export function LoginForm() {
           aria-invalid={error ? true : undefined}
         />
       </div>
-      <Button type="submit" className="h-10 w-full" disabled={pending}>
+      <Button type="submit" className="w-full" disabled={pending}>
         {pending ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Signing in…

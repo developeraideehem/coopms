@@ -8,7 +8,7 @@ export function PasswordInput(props: Omit<React.InputHTMLAttributes<HTMLInputEle
   const [visible, setVisible] = React.useState(false);
   return (
     <div className="relative">
-      <Input {...props} type={visible ? "text" : "password"} className="h-10 pr-10" />
+      <Input {...props} type={visible ? "text" : "password"} className="pr-10" />
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
